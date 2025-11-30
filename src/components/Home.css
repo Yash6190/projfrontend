@@ -1,0 +1,126 @@
+/* Apple Product Section */
+.latest-products-section {
+  padding: 50px 0;
+  background: #f5f5f7; /* Apple light grey background */
+}
+
+.section-title {
+  font-size: 2.4rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #1d1d1f; /* Apple black */
+  letter-spacing: -0.5px;
+}
+
+/* Apple Grid Layout */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 35px;
+  justify-content: center;
+  padding: 0 40px;
+}
+
+/* Apple Card */
+.product-card {
+  background: #ffffff;
+  border-radius: 22px; /* Apple soft rounded corners */
+  padding: 18px;
+  text-align: center;
+  transition: all 0.35s ease;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Apple Image */
+.product-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 15px;
+}
+
+/* Apple Typography */
+.product-info h3 {
+  font-size: 1.1rem;
+  color: #1d1d1f;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.product-rating {
+  color: #ffb400;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.product-price {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1d1d1f;
+  margin-bottom: 8px;
+}
+
+.product-meta {
+  font-size: 0.85rem;
+  color: #6e6e73;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 0 10px;
+  }
+
+ 
+
+}
+.welcome-banner {
+  background: linear-gradient(to right, #0062ff, #00bbff);
+  padding: 10px 0;
+  margin-bottom: 10px;
+  text-align: center;
+  border-radius: 0 0 8px 8px;
+}
+
+.product-info h3 {
+  font-size: 1.2rem;
+  letter-spacing: -0.3px;
+  font-weight: 600;
+}
+
+.product-image {
+  width: 100%;
+  height: 260px;              /* Increase height for premium Apple look */
+  object-fit: cover;          /* Fills entire width */
+  border-radius: 14px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+.slide-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.slide-image-wrapper {
+  width: 100%;
+  height: 420px;          /* slider height */
+  position: relative;
+}
+
+.slide-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* fills width properly */
+  object-position: center;
+  display: block;
+}

@@ -1,0 +1,153 @@
+/* ─────────────────────────────── */
+/* APPLE CLEAN UI REWORK           */
+/* ─────────────────────────────── */
+
+:root {
+  --apple-bg: #f5f5f7;
+  --apple-card-bg: #ffffff;
+  --apple-border: #d2d2d7;
+  --apple-text: #1d1d1f;
+  --apple-text-light: #6e6e73;
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0a84ff;
+}
+
+/* Page Background */
+.container.my-4 {
+  background: var(--apple-bg);
+  padding: 40px;
+  border-radius: 20px;
+}
+
+/* Section Heading */
+.container.my-4 h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--apple-text);
+  margin-bottom: 25px;
+  letter-spacing: -0.5px;
+}
+
+/* Form Card */
+form {
+  background: var(--apple-card-bg);
+  padding: 25px 30px;
+  border-radius: 20px;
+  border: 1px solid var(--apple-border);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* Labels */
+form .form-label {
+  font-weight: 500;
+  color: var(--apple-text);
+  margin-bottom: 6px;
+}
+
+/* Inputs & Selects */
+form .form-control,
+form .form-select,
+form textarea {
+  border: 1px solid var(--apple-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+form .form-control:focus,
+form .form-select:focus,
+form textarea:focus {
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 3px rgba(0,113,227,0.2);
+}
+
+/* Radio Buttons */
+input[type="radio"] {
+  transform: scale(1.2);
+  margin-right: 6px;
+}
+
+/* Buttons */
+.btn-success,
+.btn-warning,
+.btn-secondary {
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: none;
+  transition: all 0.25s ease;
+}
+
+.btn-success {
+  background: var(--apple-blue);
+}
+
+.btn-success:hover {
+  background: var(--apple-blue-hover);
+}
+
+.btn-warning {
+  background: #ff9500;
+  color: white;
+}
+
+.btn-warning:hover {
+  background: #e58300;
+}
+
+.btn-secondary {
+  background: #86868b;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #5e5e62;
+}
+
+/* TABLE */
+table {
+  background: var(--apple-card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--apple-border);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+table thead {
+  background: #fbfbfd;
+}
+
+table th {
+  color: var(--apple-text-light);
+  font-weight: 600;
+  padding: 14px;
+}
+
+table td {
+  padding: 14px;
+  vertical-align: middle;
+  font-size: 0.95rem;
+}
+
+table tbody tr:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+table img {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Edit/Delete Buttons */
+.btn-sm {
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 6px 14px;
+}
+
+/* Spacing Fix */
+.mt-4 {
+  margin-top: 30px !important;
+}

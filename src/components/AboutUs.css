@@ -1,0 +1,24 @@
+.about-container {
+  max-width: 800px;
+}
+
+.about-title {
+  font-weight: 700;
+  color: #333;
+}
+
+.about-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #444;
+}
+
+.about-list {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.about-list li {
+  margin-bottom: 5px;
+}

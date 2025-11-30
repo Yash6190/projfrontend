@@ -1,0 +1,49 @@
+.signup-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #000000, #2c2c2c);
+  color: white;
+  cursor: pointer;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: all 0.25s ease-in-out;
+}
+
+.signup-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+  background: linear-gradient(135deg, #1a1a1a, #3a3a3a);
+}
+
+.signup-btn:active {
+  transform: scale(0.98);
+}
+
+.signup-btn:disabled {
+  background: #b5b5b5;
+  cursor: not-allowed;
+  color: #444;
+  box-shadow: none;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid white;
+  border-top: 3px solid transparent;
+  display: inline-block;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

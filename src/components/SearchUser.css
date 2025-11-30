@@ -1,0 +1,123 @@
+/* Page Container */
+.search-user-container {
+  padding: 40px 0;
+  text-align: center;
+}
+
+/* Apple Heading */
+.apple-heading {
+  font-size: 32px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* Glassmorphic Search Card */
+.search-card {
+  width: 480px;
+  margin: 0 auto;
+  padding: 25px;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 22px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Input Box */
+.apple-input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 15px;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: 0.2s;
+  outline: none;
+}
+
+.apple-input:focus {
+  border-color: #007aff;
+  box-shadow: 0 0 5px rgba(0, 122, 255, 0.3);
+}
+
+/* Apple Search Button */
+.apple-btn {
+  width: 100%;
+  background: #007aff;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.apple-btn:hover {
+  background: #0062cc;
+}
+
+/* Result Card */
+.apple-result-card {
+  margin-top: 25px;
+  text-align: left;
+  padding: 20px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+  animation: fadeInUp 0.4s ease;
+}
+
+/* Table Styling */
+.apple-info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.apple-info-table th {
+  width: 35%;
+  padding: 10px 0;
+  color: #555;
+  font-weight: 600;
+}
+
+.apple-info-table td {
+  padding: 10px 0;
+  color: #222;
+  font-weight: 500;
+}
+
+/* Status Pill */
+.status-active {
+  background: #28c114;
+  padding: 4px 12px;
+  border-radius: 12px;
+  color: white;
+}
+
+.status-inactive {
+  background: #ff4747;
+  padding: 4px 12px;
+  border-radius: 12px;
+  color: white;
+}
+
+/* Animations */
+.fade-in-up {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

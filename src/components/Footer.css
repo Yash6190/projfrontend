@@ -1,0 +1,125 @@
+.footer {
+  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+  color: #fff;
+  padding: 50px 20px;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 180deg, #00ffe0, #ff00ff, #00ffe0);
+  animation: rotateBG 10s linear infinite;
+  opacity: 0.05;
+}
+
+@keyframes rotateBG {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-col {
+  flex: 1 1 220px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer-col:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(0, 255, 224, 0.3);
+}
+
+.footer h3 {
+  font-size: 1.3rem;
+  color: #00ffe0;
+  margin-bottom: 15px;
+  text-shadow: 0 0 5px #00ffe0, 0 0 15px #00ffe0;
+  border-bottom: 2px solid rgba(0,255,224,0.4);
+  padding-bottom: 5px;
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer ul li {
+  margin: 10px 0;
+}
+
+.footer ul li a {
+  color: #ccc;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.footer ul li a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: #00ffe0;
+  transition: width 0.3s ease;
+}
+
+.footer ul li a:hover {
+  color: #00ffe0;
+  transform: translateX(3px);
+}
+
+.footer ul li a:hover::after {
+  width: 100%;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.social-icons {
+  margin-bottom: 10px;
+}
+
+.social-icons a {
+  color: #ccc;
+  margin: 0 10px;
+  font-size: 1.6rem;
+  transition: transform 0.3s, color 0.3s, text-shadow 0.3s;
+}
+
+.social-icons a:hover {
+  color: #00ffe0;
+  text-shadow: 0 0 8px #00ffe0, 0 0 15px #00ffe0;
+  transform: scale(1.2) rotate(5deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-grid {
+    flex-direction: column;
+  }
+}
