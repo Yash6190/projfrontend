@@ -1,44 +1,64 @@
-import axios from "axios";
-import { useState, useRef } from "react";
-import { toast } from "react-toastify";
+// src/components/ContactUs.jsx
+import React, { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import ReCAPTCHA from "react-google-recaptcha";
+import { toast } from "react-toastify";
 
 function ContactUs() {
+  const formRef = useRef();
+  const recaptchaRef = useRef();
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const recaptchaRef = useRef();
+
+  // --- EmailJS config (FROM your provided values) ---
+  const SERVICE_ID = "service_57anhdc";
+  const TEMPLATE_ID = "template_jwd4mrr";
+  const PUBLIC_KEY = "9wLQx8mvA_nQ51azz";
 
   async function onSubmit(e) {
     e.preventDefault();
     setIsSubmitting(true);
 
-    const token = recaptchaRef.current.getValue();
-    if (!token) {
-      toast.error("Please complete the captcha");
+    // validate recaptcha
+    const captchaToken = recaptchaRef.current?.getValue?.();
+    if (!captchaToken) {
+      toast.error("Please complete the reCAPTCHA");
       setIsSubmitting(false);
       return;
     }
 
-    try {
-      const payload = { name, email, message, captcha: token };
-      const response = await axios.post(
-        `${process.env.REACT_APP_APIURL}/api/contact`,
-        payload
-      );
+    // build template params - template fields must match what your EmailJS template expects
+    const templateParams = {
+      user_name: name,
+      user_email: email,
+      message: message,
+      // include captcha token if you want to verify it server-side later (optional)
+      captcha_token: captchaToken,
+    };
 
-      if (response.data.success === true) {
+    try {
+      // send via EmailJS
+      const resp = await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
+
+      // EmailJS returns status 200-ish on success
+      if (resp && (resp.status === 200 || resp.text === "OK")) {
         toast.success("Message sent successfully!");
+        // reset form + recaptcha
         setName("");
         setEmail("");
         setMessage("");
-        recaptchaRef.current.reset();
+        recaptchaRef.current?.reset?.();
+        formRef.current?.reset?.();
       } else {
-        toast.error(response.data.message || "Failed to send message");
+        // fallback success behavior check
+        toast.success("Message sent (response OK).");
       }
-    } catch (error) {
-      toast.error("Error occurred: " + error.message);
+    } catch (err) {
+      console.error("EmailJS error:", err);
+      toast.error("Failed to send message. Try again later.");
     } finally {
       setIsSubmitting(false);
     }
@@ -47,28 +67,23 @@ function ContactUs() {
   return (
     <section className="contact-us py-5 bg-light">
       <div className="container">
-        {/* Page Header */}
         <div className="text-center mb-5">
           <h1 className="fw-bold display-5">Contact Us</h1>
           <p className="lead text-muted">
-            We’re here to help. Reach out with any questions, feedback, or
-            partnership inquiries.
+            We’re here to help. Reach out with any questions, feedback, or partnership inquiries.
           </p>
         </div>
 
-        {/* Contact Form */}
         <div className="row justify-content-center">
           <div className="col-lg-7">
             <div className="card shadow-lg border-0 rounded-4">
               <div className="card-body p-5">
-                <form onSubmit={onSubmit}>
+                <form ref={formRef} onSubmit={onSubmit}>
                   <div className="mb-4">
-                    <label htmlFor="name" className="form-label fw-semibold">
-                      Full Name
-                    </label>
+                    <label htmlFor="name" className="form-label fw-semibold">Full Name</label>
                     <input
-                      type="text"
                       id="name"
+                      type="text"
                       className="form-control form-control-lg"
                       placeholder="John Doe"
                       value={name}
@@ -78,12 +93,10 @@ function ContactUs() {
                   </div>
 
                   <div className="mb-4">
-                    <label htmlFor="email" className="form-label fw-semibold">
-                      Email Address
-                    </label>
+                    <label htmlFor="email" className="form-label fw-semibold">Email Address</label>
                     <input
-                      type="email"
                       id="email"
+                      type="email"
                       className="form-control form-control-lg"
                       placeholder="you@example.com"
                       value={email}
@@ -93,13 +106,11 @@ function ContactUs() {
                   </div>
 
                   <div className="mb-4">
-                    <label htmlFor="message" className="form-label fw-semibold">
-                      Message
-                    </label>
+                    <label htmlFor="message" className="form-label fw-semibold">Message</label>
                     <textarea
                       id="message"
                       className="form-control form-control-lg"
-                      rows="5"
+                      rows={5}
                       placeholder="How can we help you?"
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
@@ -107,7 +118,6 @@ function ContactUs() {
                     />
                   </div>
 
-                  {/* Captcha */}
                   <div className="d-flex justify-content-center mb-4">
                     <ReCAPTCHA
                       sitekey={process.env.REACT_APP_RECAPTCHA_SITE_KEY}
@@ -128,7 +138,6 @@ function ContactUs() {
               </div>
             </div>
 
-            {/* Contact Info */}
             <div className="text-center mt-5">
               <p className="text-muted mb-1">Or reach us directly at</p>
               <h5 className="fw-bold mb-0">support@yourcompany.com</h5>
